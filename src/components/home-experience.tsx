@@ -82,10 +82,11 @@ export function HomeExperience({ data }: { data: SiteData }) {
     },
   ];
 
-  // Фон — фото заведения из public/assets/hero.
+  // Имена содержат хеш содержимого: новая версия фото = новый URL,
+  // поэтому браузер и CDN не отдают старый файл из 30-дневного кеша.
   const slideshowImages = useMemo(() => [
-    "/assets/hero/hero-1.webp",
-    "/assets/hero/hero-2.webp",
+    "/assets/hero/hero-1.d7dd939a.webp",
+    "/assets/hero/hero-2.122fe4a3.webp",
   ], []);
 
   return (
