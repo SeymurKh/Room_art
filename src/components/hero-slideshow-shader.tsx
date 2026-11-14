@@ -16,6 +16,7 @@ const fragmentShader = /* glsl */ `
   uniform sampler2D uTexture;
   uniform float uTime;
   uniform float uProgress;
+  uniform float uExposure;
   varying vec2 vUv;
 
   float hash(vec2 p) {
@@ -33,15 +34,33 @@ const fragmentShader = /* glsl */ `
     );
   }
 
+  vec3 linearToSrgb(vec3 value) {
+    return mix(
+      value * 12.92,
+      1.055 * pow(value, vec3(1.0 / 2.4)) - 0.055,
+      step(vec3(0.0031308), value)
+    );
+  }
+
   void main() {
-    vec2 uv = vUv;
+    // Slow Ken Burns: the frame gently zooms and drifts without exposing edges.
+    float t = uTime;
+    float zoom = 1.02 + 0.025 * (0.5 + 0.5 * sin(t * 0.16));
+    vec2 pan = vec2(
+      sin(t * 0.12) * 0.004,
+      cos(t * 0.09) * 0.006
+    );
+    vec2 uv = (vUv - 0.5) / zoom + 0.5 + pan;
 
     float n = noise(uv * 4.0);
-    float dissolve = 1.0 - smoothstep(uProgress - 0.3, uProgress + 0.3, n);
+    // Expand the progress range so both endpoints are fully resolved:
+    // 0 = fully visible, 1 = fully dissolved (no permanent dark noise pockets).
+    float p = uProgress * 1.6 - 0.3;
+    float dissolve = 1.0 - smoothstep(p - 0.3, p + 0.3, n);
 
     vec4 color = texture2D(uTexture, uv);
+    color.rgb = linearToSrgb(clamp(color.rgb * uExposure, 0.0, 1.0));
     color.a *= 1.0 - dissolve;
-    color.rgb *= mix(0.1, 1.0, 1.0 - dissolve);
 
     if (color.a < 0.01) discard;
     gl_FragColor = color;
@@ -57,7 +76,7 @@ function SlideshowPlane({
 }) {
   const meshRef = useRef<THREE.Mesh>(null);
   const materialRef = useRef<THREE.ShaderMaterial>(null);
-  const { viewport } = useThree();
+  const { viewport, clock } = useThree();
 
   const imgData = texture.source.data as { width?: number; height?: number } | undefined;
   const imgW = imgData?.width ?? 4;
@@ -67,6 +86,8 @@ function SlideshowPlane({
 
   let scaleX: number;
   let scaleY: number;
+
+  // Always cover the viewport — the hero must fill the screen completely.
   if (imgAspect > viewportAspect) {
     scaleY = viewport.height;
     scaleX = viewport.height * imgAspect;
@@ -75,9 +96,10 @@ function SlideshowPlane({
     scaleY = viewport.width / imgAspect;
   }
 
-  useFrame((_, delta) => {
+  useFrame(() => {
     if (!materialRef.current) return;
-    materialRef.current.uniforms.uTime.value += delta;
+    // Global Canvas clock: motion stays continuous across slide remounts.
+    materialRef.current.uniforms.uTime.value = clock.getElapsedTime();
     materialRef.current.uniforms.uProgress.value = progressRef.current;
   });
 
@@ -92,6 +114,7 @@ function SlideshowPlane({
           uTexture: { value: texture },
           uTime: { value: 0 },
           uProgress: { value: 0 },
+          uExposure: { value: 1.05 },
         }}
         transparent
       />
@@ -106,7 +129,7 @@ function SlideshowScene({
   textures: THREE.Texture[];
   activeIndex: number;
 }) {
-  // Two stable refs — never recreated between renders
+  // Two stable refs — reset naturally when SlideshowScene remounts (keyed by activeIndex).
   const progressOutRef = useRef(0); // 0→1: old slide dissolves away
   const progressInRef = useRef(1);  // 1→0: new slide appears
 
@@ -122,16 +145,6 @@ function SlideshowScene({
       progressInRef.current += (0.0 - currentIn) * speed * delta;
     }
   });
-
-  // Reset both on slide change
-  const prevActiveRef = useRef(activeIndex);
-  useEffect(() => {
-    if (prevActiveRef.current !== activeIndex) {
-      progressOutRef.current = 0;
-      progressInRef.current = 1;
-      prevActiveRef.current = activeIndex;
-    }
-  }, [activeIndex]);
 
   if (textures.length === 0) return null;
 
@@ -209,13 +222,17 @@ export function HeroSlideshowShader({ images }: { images: string[] }) {
   }
 
   return (
-    <div className="absolute inset-0">
+    <div className="absolute inset-0 overflow-hidden bg-[#0c0c0b]">
       <Canvas
-        gl={{ antialias: true, alpha: false }}
+        gl={{ antialias: true, alpha: true }}
         camera={{ position: [0, 0, 1], fov: 45 }}
-        style={{ background: "#0c0c0b" }}
+        style={{ background: "transparent" }}
       >
-        <SlideshowScene textures={textures} activeIndex={activeIndex} />
+        <SlideshowScene
+          key={activeIndex}
+          textures={textures}
+          activeIndex={activeIndex}
+        />
       </Canvas>
     </div>
   );

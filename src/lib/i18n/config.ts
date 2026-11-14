@@ -34,11 +34,6 @@ export function localeHref(lang: Locale, path: string): string {
   return path === "/" ? "/az" : `/az${path}`;
 }
 
-/** Префикс локали в URL: "" для EN, "/az" для AZ. */
-export function localePrefix(lang: Locale): string {
-  return lang === "en" ? "" : "/az";
-}
-
 /**
  * Детектирует локаль по pathname (без опоры на роутер — работает
  * и на клиенте, и при SSR): /az/... → "az", всё остальное → "en".

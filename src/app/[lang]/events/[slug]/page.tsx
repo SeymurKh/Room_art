@@ -31,7 +31,12 @@ export async function generateMetadata({
   const t = getDictionary(locale);
   const data = await getSiteData();
   const event = data.events.find((item) => item.slug === slug);
-  if (!event) return { title: t.pages.eventNotFound };
+  if (!event) {
+    return {
+      title: t.pages.eventNotFound,
+      robots: { index: false, follow: false },
+    };
+  }
   return {
     title: event.title,
     description: pickLocalized(event.description, locale),

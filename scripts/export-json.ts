@@ -22,7 +22,6 @@ sqlite.pragma("foreign_keys = ON");
 const db = drizzle(sqlite, { schema });
 
 const [settingsRow] = db.select().from(schema.settings).limit(1).all();
-const [aboutRow] = db.select().from(schema.about).limit(1).all();
 const artistRows = db.select().from(schema.artists).all();
 const artworkRows = db.select().from(schema.artworks).all();
 const eventRows = db.select().from(schema.events).all();
@@ -94,17 +93,6 @@ const siteData = {
     gallery: galleryByEvent.get(row.id) ?? [],
     video: row.video || undefined,
   })),
-  about: aboutRow
-    ? {
-        concept: loc(aboutRow.concept),
-        vision: loc(aboutRow.vision),
-        identity: loc(aboutRow.identity),
-      }
-    : {
-        concept: { en: "", az: "" },
-        vision: { en: "", az: "" },
-        identity: { en: "", az: "" },
-      },
 };
 
 // Validate before writing so the snapshot always matches the public schema.

@@ -147,8 +147,6 @@ export async function saveAdminData(formData: FormData) {
     const merged = {
       revision: expectedRevision,
       settings: incoming.settings,
-      // Секция About удалена из админки — сохраняем существующее содержимое как есть.
-      about: current.about,
       events: current.events,
       artists: current.artists,
       artworks: current.artworks,
@@ -273,6 +271,8 @@ export async function deleteArtist(slug: string, revision: number) {
     return;
   }
   revalidatePath("/", "layout");
+  revalidatePath(`/artists/${slug}`);
+  revalidatePath(`/az/artists/${slug}`);
   redirect("/admin/artists");
 }
 
@@ -382,6 +382,8 @@ export async function deleteArtwork(slug: string, revision: number) {
     return;
   }
   revalidatePath("/", "layout");
+  revalidatePath(`/gallery/${slug}`);
+  revalidatePath(`/az/gallery/${slug}`);
   redirect("/admin/artworks");
 }
 
@@ -462,6 +464,8 @@ export async function deleteSingleEvent(
   }
 
   revalidatePath("/", "layout");
+  revalidatePath(`/events/${slug}`);
+  revalidatePath(`/az/events/${slug}`);
   redirect("/admin?saved=1");
 }
 

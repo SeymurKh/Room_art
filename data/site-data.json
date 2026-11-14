@@ -5415,16 +5415,16 @@
     },
     {
       "slug": "artwork-75125aad-e0d2-42a2-86c8-b313e631d1f1",
-      "title": "Mail for you (each other)",
+      "title": "Mail for you",
       "artistSlug": "artist-1aaf4a73-d1a8-4c3f-b6c3-785869f5d7c3",
       "year": "2023",
       "medium": {
         "en": "Acrylic, collage on canvas",
         "az": "Kətan üzərində akril, kollaj"
       },
-      "dimensions": "145 × 35 cm",
-      "widthCm": 145,
-      "heightCm": 35,
+      "dimensions": "195 × 145 cm",
+      "widthCm": 195,
+      "heightCm": 145,
       "image": "/uploads/artworks/20efa492-088f-43f2-840b-7e803e9c052a.webp",
       "availability": "Available",
       "description": {
@@ -5635,7 +5635,7 @@
     {
       "slug": "event-0ccca3d2-722b-4c82-95b4-071609e8db7b",
       "title": "Sarkhan Gadzhiyev Solo Exhibition",
-      "status": "Current",
+      "status": "Past",
       "date": {
         "en": "6 October - 6 November, Room Airport, Baku",
         "az": "6 oktyabr – 6 noyabr, ROOM Airport, Bakı"
@@ -5644,27 +5644,53 @@
       "heroTransform": "translate(0px, 13px) scale(1)",
       "thumbTransform": "translate(1px, 21px) scale(1.9)",
       "detailTransform": "translate(0px, 0px) scale(1)",
-      "featured": true,
+      "featured": false,
       "description": {
         "en": "In his work, Sarkhan Gadzhiev explores dualism — the coexistence of opposites, states, and meanings.\nThe exhibition brings together works that reflect on the boundaries between opposing forces: the material and the immaterial, the visible and the invisible, the inner and the outer.",
         "az": "Öz yaradıcılığında Sərxan Hacıyev dualizmi — ziddlərin, vəziyyətlərin və mənaların birgə mövcudluğunu araşdırır.\nSərgi qüvvələrin — maddi ilə qeyri-maddi, görünən ilə görünməz, daxili ilə xarici — arasındakı sərhədlər üzərində düşünən əsərləri bir araya gətirir."
       },
       "gallery": [],
       "video": ""
-    }
-  ],
-  "about": {
-    "concept": {
-      "en": "ROOM is a contemporary art space in the heart of Baku where art, wine, and culture come together through exhibitions, talks, and curated encounters.",
-      "az": ""
     },
-    "vision": {
-      "en": "To support contemporary artists and build a thoughtful creative community around collecting, learning, and conversation.",
-      "az": ""
+    {
+      "slug": "event-9fadcf86-554f-409a-b6bd-dd7e7b997d92",
+      "title": "Gunel Akhundlu – ARBOR SOMNUM. I woke up, but it stayed",
+      "status": "Current",
+      "date": {
+        "en": "8 November - 13 December, Room, Baku",
+        "az": "8 Noyabr - 13 Dekabr, Room, Bakı"
+      },
+      "image": "/uploads/events/1d335b0d-be50-4267-927e-e9ecb8d09f2c.webp",
+      "heroTransform": "translate(0px, -22px) scale(1)",
+      "thumbTransform": "translate(0px, 49px) scale(2)",
+      "detailTransform": "translate(0px, 0px) scale(1)",
+      "featured": true,
+      "description": {
+        "en": "Gunel Akhundlu. Since childhood, dreams have been a subject of particular interest and observation for me. Some dreams leave a profound mark on our memory, as if carrying a message. The images and impressions they evoke take on symbolic forms in my sketches and artworks. This interest continues to be an important source of inspiration in my artistic practice today.\n In 2014, after completing my higher education in Art and Design abroad, I began developing experimental works and international projects under the pseudonym Arbor Somnum. As a multidisciplinary contemporary artist, my practice encompasses various media and forms of artistic expression, including graphic arts, painting, performance and short films. My artistic practice explores the human inner world, psychology and the subconscious. Metamorphosis and transformation, inner changes, the boundaries of identity, and the relationship between the visible and the hidden hold a significant place in my work.\nARBOR SOMNUM  \n“Tree of Dreams” stems from my perception of the subconscious as an ancient, living network of trees, with roots and branches interconnected. This invisible system, through which memories, emotions and information are transmitted, continually gives rise to new associations and creative impulses through dreams.",
+        "az": "Uşaqlıqdan bəri yuxular mənim üçün xüsusi maraq və müşahidə sahəsi olub. Bəzi yuxular yaddaşımızda dərin iz buraxır, sanki bir ismarıc daşıyır. Onların yaratdığı obrazlar və təəssüratlar eskizlərimdə və əsərlərimdə simvolik formalar alır. Bu maraq bu gün də yaradıcılığımın mühüm ilham mənbələrindən biri olaraq qalır.\n 2014-cü ildə isə xaricdə incəsənət və dizayn üzrə ali təhsilimi başa vurduqdan sonra Arbor Somnum təxəllüsü altında eksperimental işlər və beynəlxalq layihələr üzərində çalışmağa başlamışam. Multidisiplinar müasir rəssam kimi fəaliyyətim qrafika, rəngkarlıq, performans və qısametrajlı film kimi müxtəlif media və bədii ifadə formalarını əhatə edir. Bədii praktikam insanın daxili aləmi, psixologiyası və şüuraltısına yönəlir. Metamorfoz və transformasiya, daxili dəyişikliklər, kimliyin sərhədləri və görünənlə gizli olan arasındakı münasibət yaradıcılığımda xüsusi yer tutur.\nARBOR SOMNUM\n  “Yuxu ağacı” şüuraltını kökləri və budaqları bir-birinə bağlanan qədim, canlı bir ağac şəbəkəsi kimi təsəvvür etməyimdən yaranır. Xatirələrin, hisslərin və informasiyanın bir-birinə ötürüldüyü bu görünməz sistem yuxular vasitəsilə daim yeni assosiasiyalar və yaradıcılıq impulsları doğurur."
+      },
+      "gallery": [],
+      "video": ""
     },
-    "identity": {
-      "en": "Minimal, neutral, atmospheric, and emotionally precise. ROOM places the artwork first and lets the digital experience behave like a gallery visit.",
-      "az": ""
+    {
+      "slug": "event-0025dae1-dce8-4ec1-a4a2-929ed7948298",
+      "title": "Nazrin Khalafova – ABSHERON CODE",
+      "status": "Current",
+      "date": {
+        "en": "7 November - 7 December, Room Airport, Baku",
+        "az": "7 Noyabr - 7 Dekabr, Room Airport, Bakı"
+      },
+      "image": "/uploads/events/fd666177-c26f-48d6-856a-9795d60e9a84.webp",
+      "heroTransform": "translate(4px, -53px) scale(1.2)",
+      "thumbTransform": "translate(0px, 48px) scale(2)",
+      "detailTransform": "translate(0px, 0px) scale(1)",
+      "featured": false,
+      "description": {
+        "en": "For me, Absheron is more than just a place it is a world of its own, shaped by childhood memories, ancient courtyards, whitewashed houses, the sea and the sun. In this exhibition, I translate onto canvas the visual codes, colours and stories of Absheron that have remained in my memory.",
+        "az": "Abşeron mənim üçün sadəcə bir məkan deyil – o, uşaqlıq xatirələrim, qədim həyətləri, ağardılmış evləri, dənizi və günəşi ilə formalaşmış özünəməxsus bir dünyadır. Bu sərgidə yaddaşımda yaşayan Abşeronun vizual kodlarını, rənglərini və hekayələrini kətan üzərinə köçürürəm."
+      },
+      "gallery": [],
+      "video": ""
     }
-  }
+  ]
 }

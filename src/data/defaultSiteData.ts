@@ -13,9 +13,4 @@ export const defaultSiteData: SiteData = {
   artists: [],
   artworks: [],
   events: [],
-  about: {
-    concept: { ...empty },
-    vision: { ...empty },
-    identity: { ...empty },
-  },
 };

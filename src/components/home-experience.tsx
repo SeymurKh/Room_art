@@ -2,7 +2,7 @@
 
 import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { SiteData } from "@/lib/types";
 import { useTypewriter } from "@/lib/use-typewriter";
@@ -86,9 +86,6 @@ export function HomeExperience({ data }: { data: SiteData }) {
   const slideshowImages = useMemo(() => [
     "/assets/hero/hero-1.webp",
     "/assets/hero/hero-2.webp",
-    "/assets/hero/hero-3.webp",
-    "/assets/hero/hero-4.webp",
-    "/assets/hero/hero-5.webp",
   ], []);
 
   return (
@@ -98,8 +95,10 @@ export function HomeExperience({ data }: { data: SiteData }) {
       {/* ===== HERO ===== */}
       <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#0c0c0b] text-[#f4f1ea]">
         <HeroSlideshowShader images={slideshowImages} />
-        <div className="absolute inset-0 bg-black/25 pointer-events-none" />
-        <div className="room-shell relative z-10 px-4 text-center">
+        <div
+          className="room-shell relative z-10 px-4 text-center"
+          style={{ textShadow: "0 2px 24px rgba(0,0,0,0.45)" }}
+        >
           {/* Desktop — one line */}
           <h1 className="room-serif hidden overflow-visible text-[clamp(2.5rem,6vw,5rem)] font-medium leading-[0.9] md:block">
             <span>{word}</span>
@@ -131,15 +130,10 @@ export function HomeExperience({ data }: { data: SiteData }) {
             href={localeHref(lang, `/events/${activeCurrent.slug}`)}
             className="absolute bottom-6 left-6 z-20 flex max-w-[90vw] items-center gap-5 border border-white/15 bg-black/50 p-4 backdrop-blur-md transition hover:bg-black/70 md:bottom-8 md:left-8 md:p-5"
           >
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeCurrent.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="flex items-center gap-3 overflow-hidden md:gap-5"
-              >
+            <div
+              key={activeCurrent.slug}
+              className="flex items-center gap-3 overflow-hidden md:gap-5"
+            >
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[#0c0c0b] md:h-28 md:w-28">
                   {activeCurrent.image ? (
                     <RoomImage
@@ -172,8 +166,7 @@ export function HomeExperience({ data }: { data: SiteData }) {
                     </div>
                   ) : null}
                 </div>
-              </motion.div>
-            </AnimatePresence>
+              </div>
           </Link>
         ) : null}
       </section>

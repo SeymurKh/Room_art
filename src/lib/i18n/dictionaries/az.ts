@@ -181,9 +181,6 @@ export const az: Dictionary = {
   whatsapp: {
     artworkInquiry: (title: string, year: string) =>
       `Salam ROOM, "${title}"${year ? ` (${year})` : ""} barədə maraqlanmaq istərdim.`,
-    contactMessage: (subject: string) =>
-      `Salam ROOM, ${subject} barədə danışmaq istərdim.`,
-    subjectCollab: "əməkdaşlıq",
   },
 
   ui: {

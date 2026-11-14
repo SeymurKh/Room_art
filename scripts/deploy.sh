@@ -50,11 +50,11 @@ chmod 600 .env.production
 echo "=== 8. Install dependencies ==="
 npm ci
 
-echo "=== 9. Apply database migrations ==="
-npm run db:migrate
-
-echo "=== 10. Build ==="
+echo "=== 9. Build ==="
 npm run build
+
+echo "=== 10. Apply database migrations ==="
+npm run db:migrate
 
 echo "=== 11. Start with PM2 ==="
 pm2 delete roomart 2>/dev/null || true
@@ -83,7 +83,14 @@ server {
     # ssl_certificate /etc/letsencrypt/live/roomgallery.art/fullchain.pem;
     # ssl_certificate_key /etc/letsencrypt/live/roomgallery.art/privkey.pem;
 
-    client_max_body_size 200M;
+    client_max_body_size 205M;
+
+    # Security headers (visual UI не меняют)
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 
     # Static assets — long cache
     location /_next/static/ {

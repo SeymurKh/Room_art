@@ -80,18 +80,11 @@ export const eventSchema = z.object({
   video: z.string().default(""),
 });
 
-const aboutContentSchema = z.object({
-  concept: localizedRequiredSchema,
-  vision: localizedRequiredSchema,
-  identity: localizedRequiredSchema,
-});
-
 export const siteDataSchema = z.object({
   settings: siteSettingsSchema,
   artists: z.array(artistSchema),
   artworks: z.array(artworkSchema),
   events: z.array(eventSchema),
-  about: aboutContentSchema,
 }).superRefine((data, context) => {
   const collections = [
     ["artists", data.artists],

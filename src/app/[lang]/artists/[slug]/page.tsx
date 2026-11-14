@@ -20,7 +20,12 @@ export async function generateMetadata({
   const t = getDictionary(locale);
   const data = await getSiteData();
   const artist = data.artists.find((item) => item.slug === slug);
-  if (!artist) return { title: t.pages.artistNotFound };
+  if (!artist) {
+    return {
+      title: t.pages.artistNotFound,
+      robots: { index: false, follow: false },
+    };
+  }
   return {
     title: artist.name,
     description: pickLocalized(artist.bio, locale),

@@ -29,7 +29,12 @@ export async function generateMetadata({
   const t = getDictionary(locale);
   const data = await getSiteData();
   const artwork = data.artworks.find((item) => item.slug === slug);
-  if (!artwork) return { title: t.pages.artworkNotFound };
+  if (!artwork) {
+    return {
+      title: t.pages.artworkNotFound,
+      robots: { index: false, follow: false },
+    };
+  }
   return {
     title: artwork.title,
     description: `${artwork.title} — ${formatDimensions(artwork, locale)}, ${pickLocalized(artwork.medium, locale)}`,

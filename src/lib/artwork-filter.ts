@@ -36,21 +36,6 @@ export function getSizeCategory(artwork: { widthCm: number; heightCm: number }):
   return "Large";
 }
 
-export function priceRangeLabel(value: string): string {
-  switch (value) {
-    case "under-1000":
-      return "Under AZN 1,000";
-    case "1000-3000":
-      return "AZN 1,000 – 3,000";
-    case "3000-5000":
-      return "AZN 3,000 – 5,000";
-    case "over-5000":
-      return "Over AZN 5,000";
-    default:
-      return ALL;
-  }
-}
-
 export function matchesPriceRange(artwork: Artwork, range: string): boolean {
   const price = artwork.priceAzn;
   if (price == null) return false;

@@ -3,7 +3,6 @@ import { revalidatePath } from "next/cache";
 import { db } from "@/db/client";
 import {
   settings as settingsTable,
-  about as aboutTable,
   artists as artistsTable,
   artworks as artworksTable,
   events as eventsTable,
@@ -18,7 +17,6 @@ import type {
   Artist,
   Artwork,
   SiteSettings,
-  AboutContent,
 } from "@/lib/types";
 
 export type VersionedSiteData = SiteData & { revision: number };
@@ -46,15 +44,6 @@ function mapSettings(
   };
 }
 
-function mapAbout(row: (typeof aboutTable.$inferSelect) | undefined): AboutContent {
-  if (!row) return defaultSiteData.about;
-  return {
-    concept: readLocalized(row.concept),
-    vision: readLocalized(row.vision),
-    identity: readLocalized(row.identity),
-  };
-}
-
 export async function getSiteData(): Promise<VersionedSiteData> {
   if (!db) {
     if (process.env.NODE_ENV === "production") {
@@ -64,7 +53,6 @@ export async function getSiteData(): Promise<VersionedSiteData> {
   }
 
   const [settingsRow] = db.select().from(settingsTable).limit(1).all();
-  const [aboutRow] = db.select().from(aboutTable).limit(1).all();
   const artistRows = db.select().from(artistsTable).all();
   const artworkRows = db.select().from(artworksTable).all();
   const eventRows = db.select().from(eventsTable).all();
@@ -134,7 +122,6 @@ export async function getSiteData(): Promise<VersionedSiteData> {
     artists,
     artworks,
     events,
-    about: mapAbout(aboutRow),
   };
 }
 
@@ -195,7 +182,6 @@ export async function saveSiteData(data: unknown) {
     tx.delete(artworksTable).run();
     tx.delete(artistsTable).run();
     tx.delete(settingsTable).run();
-    tx.delete(aboutTable).run();
 
     tx.insert(settingsTable)
       .values({
@@ -206,15 +192,6 @@ export async function saveSiteData(data: unknown) {
         phone: parsed.settings.phone,
         address: writeLocalized(parsed.settings.address),
         instagram: parsed.settings.instagram,
-      })
-      .run();
-
-    tx.insert(aboutTable)
-      .values({
-        id: 1,
-        concept: writeLocalized(parsed.about.concept),
-        vision: writeLocalized(parsed.about.vision),
-        identity: writeLocalized(parsed.about.identity),
       })
       .run();
 

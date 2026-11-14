@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { getSiteData } from "@/lib/site-data";
 
 const BASE = "https://roomgallery.art";
 
@@ -21,7 +22,10 @@ function entry(
   };
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const dynamic = "force-dynamic";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const data = await getSiteData();
   return [
     entry("/", { changeFrequency: "weekly", priority: 1 }),
     entry("/gallery", { changeFrequency: "weekly", priority: 0.9 }),
@@ -29,5 +33,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/events", { changeFrequency: "weekly", priority: 0.8 }),
     entry("/about", { changeFrequency: "monthly", priority: 0.6 }),
     entry("/contact", { changeFrequency: "monthly", priority: 0.5 }),
+    ...data.artworks.map((artwork) =>
+      entry(`/gallery/${artwork.slug}`, { changeFrequency: "monthly", priority: 0.7 })
+    ),
+    ...data.artists.map((artist) =>
+      entry(`/artists/${artist.slug}`, { changeFrequency: "monthly", priority: 0.7 })
+    ),
+    ...data.events.map((event) =>
+      entry(`/events/${event.slug}`, { changeFrequency: "monthly", priority: 0.7 })
+    ),
   ];
 }

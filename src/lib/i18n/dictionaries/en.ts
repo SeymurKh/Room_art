@@ -180,9 +180,6 @@ export const en = {
   whatsapp: {
     artworkInquiry: (title: string, year: string) =>
       `Hello ROOM, I would like to inquire about "${title}"${year ? ` (${year})` : ""}.`,
-    contactMessage: (subject: string) =>
-      `Hello ROOM, I would like to discuss ${subject}.`,
-    subjectCollab: "collaboration",
   },
 
   ui: {

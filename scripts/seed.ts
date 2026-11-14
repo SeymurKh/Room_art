@@ -32,12 +32,6 @@ type JsonSettings = {
   instagram: string;
 };
 
-type JsonAbout = {
-  concept: Localizable;
-  vision: Localizable;
-  identity: Localizable;
-};
-
 type JsonArtist = {
   slug: string;
   name: string;
@@ -82,7 +76,6 @@ type JsonEvent = {
 
 type JsonSiteData = {
   settings: JsonSettings;
-  about: JsonAbout;
   artists: JsonArtist[];
   artworks: JsonArtwork[];
   events: JsonEvent[];
@@ -115,7 +108,6 @@ db.transaction((tx) => {
   tx.delete(schema.artworks).run();
   tx.delete(schema.artists).run();
   tx.delete(schema.settings).run();
-  tx.delete(schema.about).run();
 
   tx.insert(schema.settings)
     .values({
@@ -125,14 +117,6 @@ db.transaction((tx) => {
       phone: siteData.settings.phone,
       address: loc(siteData.settings.address),
       instagram: siteData.settings.instagram,
-    })
-    .run();
-  tx.insert(schema.about)
-    .values({
-      id: 1,
-      concept: loc(siteData.about.concept),
-      vision: loc(siteData.about.vision),
-      identity: loc(siteData.about.identity),
     })
     .run();
 

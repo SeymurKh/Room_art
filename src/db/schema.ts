@@ -10,13 +10,6 @@ export const settings = sqliteTable("settings", {
   instagram: text("instagram").notNull().default(""),
 });
 
-export const about = sqliteTable("about", {
-  id: integer("id").primaryKey({ autoIncrement: true }),
-  concept: text("concept").notNull().default(""),
-  vision: text("vision").notNull().default(""),
-  identity: text("identity").notNull().default(""),
-});
-
 export const artists = sqliteTable("artists", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   slug: text("slug").notNull().unique(),
