@@ -84,9 +84,12 @@ export function HomeExperience({ data }: { data: SiteData }) {
 
   // Имена содержат хеш содержимого: новая версия фото = новый URL,
   // поэтому браузер и CDN не отдают старый файл из 30-дневного кеша.
+  // Кадры готовятся скриптом scripts/prepare-hero-images.ts (npm run hero:prepare).
   const slideshowImages = useMemo(() => [
-    "/assets/hero/hero-1.d7dd939a.webp",
-    "/assets/hero/hero-2.122fe4a3.webp",
+    "/assets/hero/hero-1.7398cdb5.webp",
+    "/assets/hero/hero-2.78aaf5d4.webp",
+    "/assets/hero/hero-3.c066ab19.webp",
+    "/assets/hero/hero-4.6c8b7dd8.webp",
   ], []);
 
   return (
