@@ -1,0 +1,273 @@
+{
+  "artist": {
+    "slug": "artist-cf4a3c68-3c89-49b8-a1ce-22d17845aea4",
+    "name": "Qalib Mirzaliyev"
+  },
+  "batch": "qalib",
+  "artworks": [
+    {
+      "sourceFile": "3 həyat   kətan, akril,   115x47sm, qiyməti 1800 manat..jpg",
+      "slug": "artwork-0c5d1409-034f-b468-2904-b4a17a5432a9",
+      "title": "3 həyat",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "115 × 47 cm",
+      "widthCm": 115,
+      "heightCm": 47,
+      "image": "/uploads/artworks/0c5d1409-034f-b468-2904-b4a17a5432a9.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Divin ürəyi karton, qarışıq texnika,  70x100sm, qiyməti 1440 manat..jpg",
+      "slug": "artwork-533806d7-166f-329e-c3bf-a6649cd193b4",
+      "title": "Divin ürəyi",
+      "medium": {
+        "en": "Mixed media on cardboard",
+        "az": "Karton üzərində qarışıq texnika"
+      },
+      "dimensions": "70 × 100 cm",
+      "widthCm": 70,
+      "heightCm": 100,
+      "image": "/uploads/artworks/533806d7-166f-329e-c3bf-a6649cd193b4.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1440,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Mən filəm  kətan, akril, 104x145sm, qiyməti 3360 manat..jpg",
+      "slug": "artwork-9fdebef2-9952-a0e6-6569-e046c575db62",
+      "title": "Mən filəm",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "104 × 145 cm",
+      "widthCm": 104,
+      "heightCm": 145,
+      "image": "/uploads/artworks/9fdebef2-9952-a0e6-6569-e046c575db62.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 3360,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Məqam 1  kağız,akvarel,   16x16sm, qiyməti 300 manat..jpg",
+      "slug": "artwork-80269747-24a4-4ba7-7303-cf5b86e56c2b",
+      "title": "Məqam 1",
+      "medium": {
+        "en": "Watercolor on paper",
+        "az": "Kağız üzərində suluboya"
+      },
+      "dimensions": "16 × 16 cm",
+      "widthCm": 16,
+      "heightCm": 16,
+      "image": "/uploads/artworks/80269747-24a4-4ba7-7303-cf5b86e56c2b.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 300,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Məqam 2 kağız,akvarel, 16x16sm, qiyməti 300 manat..jpg",
+      "slug": "artwork-b1d000b0-23a1-131e-9d18-a405059b852c",
+      "title": "Məqam 2",
+      "medium": {
+        "en": "Watercolor on paper",
+        "az": "Kağız üzərində suluboya"
+      },
+      "dimensions": "16 × 16 cm",
+      "widthCm": 16,
+      "heightCm": 16,
+      "image": "/uploads/artworks/b1d000b0-23a1-131e-9d18-a405059b852c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 300,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Məqam 3  kağız,akvarel,   16x16sm, qiyməti 300 manat..jpg",
+      "slug": "artwork-7718b61f-2121-caea-89f3-d508aa95e27e",
+      "title": "Məqam 3",
+      "medium": {
+        "en": "Watercolor on paper",
+        "az": "Kağız üzərində suluboya"
+      },
+      "dimensions": "16 × 16 cm",
+      "widthCm": 16,
+      "heightCm": 16,
+      "image": "/uploads/artworks/7718b61f-2121-caea-89f3-d508aa95e27e.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 300,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Məqam 4  kağız,akvarel,   16x16sm, qiyməti 300 manat..jpg",
+      "slug": "artwork-b899d61e-adc3-ffb1-b6f4-42db12d2df6c",
+      "title": "Məqam 4",
+      "medium": {
+        "en": "Watercolor on paper",
+        "az": "Kağız üzərində suluboya"
+      },
+      "dimensions": "16 × 16 cm",
+      "widthCm": 16,
+      "heightCm": 16,
+      "image": "/uploads/artworks/b899d61e-adc3-ffb1-b6f4-42db12d2df6c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 300,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Ora bax...  karton, qarışıq texnika,  70x100sm, qiyməti 1440 manat.jpg",
+      "slug": "artwork-1042b4ab-2b98-56a9-84ec-0ae84a139e9f",
+      "title": "Ora bax...",
+      "medium": {
+        "en": "Mixed media on cardboard",
+        "az": "Karton üzərində qarışıq texnika"
+      },
+      "dimensions": "70 × 100 cm",
+      "widthCm": 70,
+      "heightCm": 100,
+      "image": "/uploads/artworks/1042b4ab-2b98-56a9-84ec-0ae84a139e9f.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1440,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Pambıq güllər  kətan, akril, 90x90sm, qiyməti 960 manat..jpg",
+      "slug": "artwork-1e46f15d-41a4-a8cc-cb9f-85d2048bcc01",
+      "title": "Pambıq güllər",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "90 × 90 cm",
+      "widthCm": 90,
+      "heightCm": 90,
+      "image": "/uploads/artworks/1e46f15d-41a4-a8cc-cb9f-85d2048bcc01.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 960,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Qopmaq  kətan, akril, 106x140sm, qiyməti 4080 manat..jpg",
+      "slug": "artwork-8956dcd6-c537-78bd-0503-84dcf9a1596c",
+      "title": "Qopmaq",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "106 × 140 cm",
+      "widthCm": 106,
+      "heightCm": 140,
+      "image": "/uploads/artworks/8956dcd6-c537-78bd-0503-84dcf9a1596c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 4080,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Qoşa vaza  kətan, akril, 90x90sm, qiyməti 960 manat..jpg",
+      "slug": "artwork-cb53eddb-d7ee-678a-143b-b9039bd929c4",
+      "title": "Qoşa vaza",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "90 × 90 cm",
+      "widthCm": 90,
+      "heightCm": 90,
+      "image": "/uploads/artworks/cb53eddb-d7ee-678a-143b-b9039bd929c4.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 960,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Çini vaza  kətan, akril, 90x90sm, qiyməti 960 manat..jpg",
+      "slug": "artwork-711e65c7-ea1e-bae8-3b43-63ebb5e37580",
+      "title": "Çini vaza",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "90 × 90 cm",
+      "widthCm": 90,
+      "heightCm": 90,
+      "image": "/uploads/artworks/711e65c7-ea1e-bae8-3b43-63ebb5e37580.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 960,
+      "displayed": false,
+      "tondo": false
+    }
+  ]
+}
