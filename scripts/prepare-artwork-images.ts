@@ -229,6 +229,33 @@ async function optimizeImage(input: Buffer): Promise<Buffer> {
   throw new Error("Image cannot be optimized below the 2MB output size limit.");
 }
 
+/**
+ * В именах файлов порядок габаритов встречается и "WxH", и "HxW", поэтому
+ * ориентацию (пейзаж/портрет) сверяем с пикселями самого файла: при
+ * расхождении меняем widthCm/heightCm местами. Квадратные работы не трогаем.
+ */
+async function orientFromImage(artwork: ParsedArtwork): Promise<ParsedArtwork> {
+  const metadata = await sharp(path.join(TAKE_DIR, artwork.sourceFile)).metadata();
+  if (!metadata.width || !metadata.height) return artwork;
+
+  // EXIF-ориентация 5–8 — поворот на 90°; optimizeImage() применяет его через rotate().
+  const rotated = (metadata.orientation ?? 1) >= 5;
+  const imageWidth = rotated ? metadata.height : metadata.width;
+  const imageHeight = rotated ? metadata.width : metadata.height;
+
+  if (imageWidth === imageHeight || artwork.widthCm === artwork.heightCm) return artwork;
+  const imageIsLandscape = imageWidth > imageHeight;
+  const declaredIsLandscape = artwork.widthCm > artwork.heightCm;
+  if (imageIsLandscape === declaredIsLandscape) return artwork;
+
+  const widthCm = artwork.heightCm;
+  const heightCm = artwork.widthCm;
+  console.log(
+    `swap   ${artwork.title}: ${artwork.widthCm}×${artwork.heightCm} -> ${widthCm}×${heightCm} cm (image ${imageWidth}×${imageHeight}px)`
+  );
+  return { ...artwork, widthCm, heightCm, dimensions: `${widthCm} × ${heightCm} cm` };
+}
+
 async function main() {
   const batch = argValue("batch") ?? "batch";
   const force = process.argv.includes("--force");
@@ -269,6 +296,11 @@ async function main() {
     const key = artwork.title.toLowerCase();
     if (seenTitles.has(key)) throw new Error(`Duplicate title in batch: "${artwork.title}"`);
     seenTitles.add(key);
+  }
+
+  // Порядок габаритов в имени файла может быть HxW — сверяем с пикселями.
+  for (let index = 0; index < artworks.length; index += 1) {
+    artworks[index] = await orientFromImage(artworks[index]);
   }
 
   for (const artwork of artworks) {
