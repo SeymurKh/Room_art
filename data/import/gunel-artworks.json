@@ -1,0 +1,339 @@
+{
+  "artist": {
+    "slug": "artist-c26c4285-c837-4e78-8ce9-90f7ab23b432",
+    "name": "Gunel Akhundlu"
+  },
+  "batch": "gunel",
+  "artworks": [
+    {
+      "sourceFile": "Deep Woods  Acrylic mix media 50 × 40 cm 500 AZN.jpg",
+      "slug": "artwork-a77a1b8f-d5f4-9295-b2ce-e046b315da21",
+      "title": "Deep Woods",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "40 × 50 cm",
+      "widthCm": 40,
+      "heightCm": 50,
+      "image": "/uploads/artworks/a77a1b8f-d5f4-9295-b2ce-e046b315da21.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 500,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "FRAGMENTS  (from my sketchbook)  50x50 pencil on paper 800 azn.jpg",
+      "slug": "artwork-9f17e14a-41fb-bad2-b051-a2b27bb9489f",
+      "title": "FRAGMENTS (from my sketchbook)",
+      "medium": {
+        "en": "Pencil on paper",
+        "az": "Kağız üzərində karandaş"
+      },
+      "dimensions": "50 × 50 cm",
+      "widthCm": 50,
+      "heightCm": 50,
+      "image": "/uploads/artworks/9f17e14a-41fb-bad2-b051-a2b27bb9489f.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Hypnopompik  70x 50 Acrylic Mix media 1500 AZN.jpg",
+      "slug": "artwork-3dabc1ac-396c-ed13-12c7-7473c14072a4",
+      "title": "Hypnopompic",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "50 × 70 cm",
+      "widthCm": 50,
+      "heightCm": 70,
+      "image": "/uploads/artworks/3dabc1ac-396c-ed13-12c7-7473c14072a4.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1500,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "I grew them many moons ago 100x 100 Acrylic Mix media 2300 AZN.jpg",
+      "slug": "artwork-cca62649-43a2-69df-fb9f-ee1a4e63087d",
+      "title": "I grew them many moons ago",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "100 × 100 cm",
+      "widthCm": 100,
+      "heightCm": 100,
+      "image": "/uploads/artworks/cca62649-43a2-69df-fb9f-ee1a4e63087d.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2300,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "I woke up but it stayed 100x100 Acrylic 3600 AZN.jpg",
+      "slug": "artwork-f8a72438-f21c-b265-dbc1-1f42c4b26c71",
+      "title": "I woke up but it stayed",
+      "medium": {
+        "en": "Acrylic",
+        "az": "Akril"
+      },
+      "dimensions": "100 × 100 cm",
+      "widthCm": 100,
+      "heightCm": 100,
+      "image": "/uploads/artworks/f8a72438-f21c-b265-dbc1-1f42c4b26c71.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 3600,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Karabakh_series Digital Art 40x40 400 AZN.jpg",
+      "slug": "artwork-2ced9515-56ca-3986-5ea0-10dd2fedc934",
+      "title": "Karabakh series",
+      "medium": {
+        "en": "Digital art",
+        "az": "Rəqəmsal incəsənət"
+      },
+      "dimensions": "40 × 40 cm",
+      "widthCm": 40,
+      "heightCm": 40,
+      "image": "/uploads/artworks/2ced9515-56ca-3986-5ea0-10dd2fedc934.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 400,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "LUCID-DREAM-Digital Art Mix media -40x40 400 AZN.jpg",
+      "slug": "artwork-ef88c6d1-cffb-c61c-ec45-974eb65c5082",
+      "title": "LUCID-DREAM",
+      "medium": {
+        "en": "Digital art, mixed media",
+        "az": "Rəqəmsal incəsənət, qarışıq texnika"
+      },
+      "dimensions": "40 × 40 cm",
+      "widthCm": 40,
+      "heightCm": 40,
+      "image": "/uploads/artworks/ef88c6d1-cffb-c61c-ec45-974eb65c5082.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Metamophosis- blue 100x100 Acrilyc Mix media 2300 azn.jpg",
+      "slug": "artwork-f8d43302-32ea-0b3e-14e4-9664c085cb58",
+      "title": "Metamorphosis - Blue",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "100 × 100 cm",
+      "widthCm": 100,
+      "heightCm": 100,
+      "image": "/uploads/artworks/f8d43302-32ea-0b3e-14e4-9664c085cb58.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2300,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Metamorphosis Between 100x80 Acrylic 1900 AZN.jpg",
+      "slug": "artwork-31b3a6b0-9c69-1baf-8886-5c954b43c12f",
+      "title": "Metamorphosis Between",
+      "medium": {
+        "en": "Acrylic",
+        "az": "Akril"
+      },
+      "dimensions": "80 × 100 cm",
+      "widthCm": 80,
+      "heightCm": 100,
+      "image": "/uploads/artworks/31b3a6b0-9c69-1baf-8886-5c954b43c12f.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1900,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "More than a tree 100x100 Acrylic Mix media 3600 AZN.jpg",
+      "slug": "artwork-3d020b35-834e-9625-c07f-fa5aef01c9f5",
+      "title": "More than a tree",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "100 × 100 cm",
+      "widthCm": 100,
+      "heightCm": 100,
+      "image": "/uploads/artworks/3d020b35-834e-9625-c07f-fa5aef01c9f5.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 3600,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Night fly 80x80 Acrylic - Oil 1500 AZN.jpg",
+      "slug": "artwork-905ca803-fa8a-c6da-0a5b-f4b7b9331ad6",
+      "title": "Night fly",
+      "medium": {
+        "en": "Acrylic, oil",
+        "az": "Akril, yağlı boya"
+      },
+      "dimensions": "80 × 80 cm",
+      "widthCm": 80,
+      "heightCm": 80,
+      "image": "/uploads/artworks/905ca803-fa8a-c6da-0a5b-f4b7b9331ad6.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1500,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Red Thoughts Acrylic 50x50 800 AZN.jpg",
+      "slug": "artwork-f96c414d-9d1a-9842-c2e4-68d1161c02d8",
+      "title": "Red Thoughts",
+      "medium": {
+        "en": "Acrylic",
+        "az": "Akril"
+      },
+      "dimensions": "50 × 50 cm",
+      "widthCm": 50,
+      "heightCm": 50,
+      "image": "/uploads/artworks/f96c414d-9d1a-9842-c2e4-68d1161c02d8.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "That Night He Spread His Wings and Said Take Your Step, I Will Be with You  Acrylic & Mixed Media  35 × 50 cm 700 AZN.jpg",
+      "slug": "artwork-61c14077-06e1-3d07-8677-f4e9f91cf310",
+      "title": "That Night He Spread His Wings and Said Take Your Step, I Will Be with You",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "35 × 50 cm",
+      "widthCm": 35,
+      "heightCm": 50,
+      "image": "/uploads/artworks/61c14077-06e1-3d07-8677-f4e9f91cf310.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 700,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "The visitor Acrylic 50x70 960 AZN.jpg",
+      "slug": "artwork-f799842b-435c-3bfa-8a08-1c60842f816c",
+      "title": "The visitor",
+      "medium": {
+        "en": "Acrylic",
+        "az": "Akril"
+      },
+      "dimensions": "70 × 50 cm",
+      "widthCm": 70,
+      "heightCm": 50,
+      "image": "/uploads/artworks/f799842b-435c-3bfa-8a08-1c60842f816c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 960,
+      "displayed": true,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Whisper of the Hollow  Acrylic & Mixed Media  50 × 30 cm 540 AZN.jpg",
+      "slug": "artwork-4c55c556-853c-8745-c63c-73d9b850e27c",
+      "title": "Whisper of the Hollow",
+      "medium": {
+        "en": "Acrylic, mixed media",
+        "az": "Akril, qarışıq texnika"
+      },
+      "dimensions": "30 × 50 cm",
+      "widthCm": 30,
+      "heightCm": 50,
+      "image": "/uploads/artworks/4c55c556-853c-8745-c63c-73d9b850e27c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 540,
+      "displayed": true,
+      "tondo": false
+    }
+  ]
+}

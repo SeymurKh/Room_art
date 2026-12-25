@@ -77,8 +77,41 @@ const TITLE_CORRECTIONS: Record<string, string> = {
   "waterside panoramam": "Waterside Panorama",
   "a strong along the baku boulevard": "A Stroll along the Baku Boulevard",
   "evening over the bosphorus": "Evening over the Bosphorus",
+  "hypnopompik": "Hypnopompic",
+  "karabakh_series": "Karabakh series",
+  "metamophosis- blue": "Metamorphosis - Blue",
 };
 
+/**
+ * Техники из "свободных" EN-имён без запятых: "Title  medium  WxH  price AZN".
+ * Шаблоны применяются к концу строки (после вырезания размера и цены).
+ */
+const FREEFORM_TECHNIQUES: { pattern: RegExp; medium: Localized }[] = [
+  {
+    pattern: /acr[iy]l\w*\s*(?:,\s*)?(?:mix\s*media|&\s*mixed\s*media)$/i,
+    medium: { en: "Acrylic, mixed media", az: "Akril, qarışıq texnika" },
+  },
+  {
+    pattern: /digital\s*art\s*(?:,\s*)?(?:mix\s*media|&\s*mixed\s*media)$/i,
+    medium: { en: "Digital art, mixed media", az: "Rəqəmsal incəsənət, qarışıq texnika" },
+  },
+  {
+    pattern: /digital\s*art$/i,
+    medium: { en: "Digital art", az: "Rəqəmsal incəsənət" },
+  },
+  {
+    pattern: /acr[iy]l\w*\s*-\s*oil$/i,
+    medium: { en: "Acrylic, oil", az: "Akril, yağlı boya" },
+  },
+  {
+    pattern: /pencil\s*on\s*paper$/i,
+    medium: { en: "Pencil on paper", az: "Kağız üzərində karandaş" },
+  },
+  {
+    pattern: /acr[iy]l\w*$/i,
+    medium: { en: "Acrylic", az: "Akril" },
+  },
+];
 interface ParsedArtwork {
   sourceFile: string;
   slug: string;
@@ -206,8 +239,72 @@ function parseEnglishFileName(fileName: string): ParsedArtwork | null {
   } satisfies ParsedArtwork;
 }
 
+/**
+ * "Свободный" EN-формат без запятых: "Title medium WxH price AZN" — размер и
+ * техника могут идти в любом порядке, в имени встречаются двойные пробелы,
+ * дефисы и даже переносы строк.
+ */
+function parseEnglishFreeformFileName(fileName: string): ParsedArtwork | null {
+  const sourceFile = fileName.normalize("NFC");
+  const withoutExt = sourceFile.replace(/\.[^.]+$/, "").replace(/[\s.]+$/, "");
+
+  const sizeMatch = withoutExt.match(/(\d+)\s*[x×]\s*(\d+)/i);
+  if (!sizeMatch) return null;
+  const withoutSize = withoutExt.replace(sizeMatch[0], " ");
+
+  const priceMatch = withoutSize.match(/(\d+)\s*(?:azn|manat)\b/i);
+  if (!priceMatch) return null;
+
+  const rest = withoutSize
+    .replace(priceMatch[0], " ")
+    .replace(/\bcm\b/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[\s\-–—,._]+$/, "")
+    .trim();
+  if (!rest) return null;
+
+  const technique = FREEFORM_TECHNIQUES.find((item) => item.pattern.test(rest));
+  if (!technique) return null;
+
+  const rawTitle = rest
+    .replace(technique.pattern, "")
+    .trim()
+    .replace(/[\s\-–—,._]+$/, "")
+    .trim();
+  if (!rawTitle) return null;
+  const title = TITLE_CORRECTIONS[rawTitle.toLowerCase()] ?? rawTitle;
+
+  const widthCm = Number(sizeMatch[1]);
+  const heightCm = Number(sizeMatch[2]);
+  const priceAzn = Number(priceMatch[1]);
+  if (!widthCm || !heightCm || !Number.isFinite(priceAzn)) return null;
+
+  const uuid = slugFromName(sourceFile);
+
+  return {
+    sourceFile,
+    slug: `artwork-${uuid}`,
+    title,
+    medium: technique.medium,
+    dimensions: `${widthCm} × ${heightCm} cm`,
+    widthCm,
+    heightCm,
+    image: `/uploads/artworks/${uuid}.webp`,
+    availability: "Available" as const,
+    description: { en: "", az: "" },
+    year: "",
+    priceAzn,
+    displayed: false,
+    tondo: false,
+  } satisfies ParsedArtwork;
+}
 function parseFileName(fileName: string): ParsedArtwork | null {
-  return parseAzerbaijaniFileName(fileName) ?? parseEnglishFileName(fileName);
+  return (
+    parseAzerbaijaniFileName(fileName) ??
+    parseEnglishFileName(fileName) ??
+    parseEnglishFreeformFileName(fileName)
+  );
 }
 
 /** Та же лестница сжатия, что в src/app/api/upload/route.ts. */
@@ -284,7 +381,8 @@ async function main() {
     console.warn("Skipped files without recognisable metadata in the name:");
     for (const file of failed) console.warn(`  - ${file}`);
     console.warn('Expected: "<Title> <technique>, <WxH>sm, qiyməti <price> manat.jpg"');
-    console.warn('      or: "<Title>, <technique>, <WxH>, <price> azn.jpg"\n');
+    console.warn('      or: "<Title>, <technique>, <WxH>, <price> azn.jpg"');
+    console.warn('      or: "<Title> <medium> <WxH> <price> AZN.jpg"\n');
   }
 
   if (artworks.length === 0) {
