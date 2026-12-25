@@ -30,10 +30,13 @@ export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
   const target = useMotionValue(0);
   const smoothProgress = useSpring(target, { stiffness: 80, damping: 35 });
 
+  // Раскрытие правой полосы растянуто почти на весь скролл секции (0..0.85) с ease,
+  // чтобы в конце не оставалось «мёртвой зоны» без движения.
   const pastOpacity = useTransform(smoothProgress, (p) => {
     if (p <= 0) return 0;
-    if (p >= 0.5) return 1;
-    return p * 2;
+    if (p >= 0.85) return 1;
+    const x = p / 0.85;
+    return x * x * (3 - 2 * x);
   });
   const opacities = [1, pastOpacity];
 
@@ -85,7 +88,7 @@ export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
     : [featuredPast, nextPast];
 
   return (
-    <div ref={containerRef} className="relative hidden md:block" style={{ height: "240vh" }}>
+    <div ref={containerRef} className="relative hidden md:block" style={{ height: "180vh" }}>
       <div className="pointer-events-none absolute top-0 left-0 right-0 z-30 h-32 bg-linear-to-b from-[#0c0c0b] to-transparent" />
 
       <section className="sticky top-0 h-screen overflow-hidden bg-[#11100e]">

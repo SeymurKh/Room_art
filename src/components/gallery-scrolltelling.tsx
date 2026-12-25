@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, useCallback, useEffect } from "react";
-import { useScroll, useSpring, useMotionValue, useMotionValueEvent } from "framer-motion";
+import { animate, motion, useScroll, useSpring, useMotionValue, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
 import { ChevronDown, SkipForward } from "lucide-react";
 import Link from "next/link";
 import type { Artwork } from "@/lib/types";
@@ -10,12 +10,58 @@ import { ArtworkFrame } from "@/components/artwork-frame";
 import { clamp } from "@/lib/utils";
 import { getDictionary } from "@/lib/i18n";
 import { useLang } from "@/lib/use-lang";
+import type { Locale } from "@/lib/i18n/config";
 
 type GalleryScrolltellingProps = {
   artworks: Artwork[];
   scale?: number;
   onScaleChange?: (scale: number) => void;
 };
+
+/** Один кадр галереи: opacity считается MotionValue-ом, поэтому скролл не вызывает ререндеров. */
+function GallerySlide({
+  artwork,
+  index,
+  count,
+  progress,
+  active,
+  priority,
+  scale,
+  lang,
+}: {
+  artwork: Artwork;
+  index: number;
+  count: number;
+  progress: MotionValue<number>;
+  active: boolean;
+  priority: boolean;
+  scale: number;
+  lang: Locale;
+}) {
+  // Треугольный профиль: opacity = 1 в центре, 0 у соседа
+  const opacity = useTransform(progress, (p) => {
+    if (count <= 1) return 1;
+    const center = index / (count - 1);
+    const dist = Math.abs(p - center) * (count - 1);
+    return Math.max(0, 1 - dist);
+  });
+
+  return (
+    <motion.div
+      className="absolute inset-0 flex items-center justify-center overflow-hidden"
+      style={{ opacity, pointerEvents: active ? "auto" : "none" }}
+    >
+      <Link
+        href={buildArtworkHref(artwork.slug, { kind: "displayed" }, lang)}
+        aria-label={artwork.title}
+        className="block cursor-pointer"
+        tabIndex={active ? 0 : -1}
+      >
+        <ArtworkFrame artwork={artwork} priority={priority} scale={scale} />
+      </Link>
+    </motion.div>
+  );
+}
 
 /**
  * Scrolltelling gallery — сцена-стена.
@@ -34,37 +80,40 @@ export function GalleryScrolltelling({ artworks, scale = 1, onScaleChange }: Gal
 
   // target для spring — сырой прогресс, который потом снапится
   const target = useMotionValue(0);
-  const smoothProgress = useSpring(target, { stiffness: 80, damping: 35 });
+  const smoothProgress = useSpring(target, { stiffness: 110, damping: 30 });
+  const snapAnimationRef = useRef<ReturnType<typeof animate> | null>(null);
 
   const n = artworks.length;
-  const [progress, setProgress] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [scrolled, setScrolled] = useState(false);
 
-  // Читаем сглаженный прогресс для отображения
+  // В state попадает только смена активной картины — без ререндеров на каждый кадр
   useMotionValueEvent(smoothProgress, "change", (p) => {
-    setProgress(clamp(p, 0, 1));
-    if (n > 1 && p > 0.5 / (n - 1)) setScrolled(true);
+    if (n <= 1) return;
+    if (p > 0.5 / (n - 1)) setScrolled(true);
+    const next = Math.round(clamp(p, 0, 1) * (n - 1));
+    setActiveIndex((prev) => (prev === next ? prev : next));
   });
 
   // Обновляем target при скролле
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    // Очищаем предыдущий таймер снапа
-    if (snapTimerRef.current) {
-      clearTimeout(snapTimerRef.current);
-    }
+    // Пользователь снова скроллит — прерываем доводку и очищаем таймер
+    if (snapTimerRef.current) clearTimeout(snapTimerRef.current);
+    snapAnimationRef.current?.stop();
+    snapAnimationRef.current = null;
 
     // Пока скроллим — target идёт за скроллом
     target.set(p);
 
-    // Ставим таймер на снап через 300ms после остановки
+    // Доводим до ближайшей картины через 200ms после остановки (плавно, без скачка скорости)
     snapTimerRef.current = setTimeout(() => {
       if (n === 1) return;
-      const snapped = Math.round(p * (n - 1)) / (n - 1);
-      target.set(clamp(snapped, 0, 1));
-    }, 300);
+      const snapped = clamp(Math.round(p * (n - 1)) / (n - 1), 0, 1);
+      snapAnimationRef.current = animate(target, snapped, { type: "spring", stiffness: 220, damping: 30 });
+    }, 200);
   });
 
-  const progressPercent = Math.round(progress * 100);
+  const progressScale = useTransform(smoothProgress, (p) => clamp(p, 0, 1));
 
   // Cleanup snap timer on unmount
   useEffect(() => {
@@ -95,31 +144,19 @@ export function GalleryScrolltelling({ artworks, scale = 1, onScaleChange }: Gal
         <div className="pointer-events-none absolute inset-0 bg-black/45" aria-hidden="true" />
 
         {/* Картины — непрерывный кроссфейд */}
-        {artworks.map((artwork, i) => {
-          // Центр картины i: от 0 (первая) до 1 (последняя), равномерно
-          const center = n === 1 ? 0.5 : i / (n - 1);
-          // Расстояние до центра в долях шага (1/(n-1))
-          const dist = n === 1 ? 0 : Math.abs(progress - center) * (n - 1);
-          // Треугольный профиль: opacity = 1 в центре, 0 у соседа
-          const opacity = Math.max(0, 1 - dist);
-
-          return (
-            <div
-              key={artwork.slug}
-              className="absolute inset-0 flex items-center justify-center overflow-hidden"
-              style={{ opacity, pointerEvents: opacity > 0.5 ? "auto" : "none" }}
-            >
-              <Link
-                href={buildArtworkHref(artwork.slug, { kind: "displayed" }, lang)}
-                aria-label={artwork.title}
-                className="block cursor-pointer"
-                tabIndex={opacity > 0.5 ? 0 : -1}
-              >
-                <ArtworkFrame artwork={artwork} priority={i === 0} scale={scale} />
-              </Link>
-            </div>
-          );
-        })}
+        {artworks.map((artwork, i) => (
+          <GallerySlide
+            key={artwork.slug}
+            artwork={artwork}
+            index={i}
+            count={n}
+            progress={smoothProgress}
+            active={i === activeIndex}
+            priority={i === 0}
+            scale={scale}
+            lang={lang}
+          />
+        ))}
 
         {/* Одна общая тень под картиной */}
         <div className="pointer-events-none absolute bottom-10 left-1/2 h-9 w-[62%] -translate-x-1/2 rounded-full bg-black/22 blur-2xl" />
@@ -143,9 +180,9 @@ export function GalleryScrolltelling({ artworks, scale = 1, onScaleChange }: Gal
           {/* Индикатор прогресса — полоска с метками */}
           <div className="flex items-center gap-3">
             <div className="relative flex h-1 w-48 items-center rounded-full bg-white/12 md:w-64">
-              <div
-                className="h-full rounded-full bg-[#f4f1ea]/80 transition-none"
-                style={{ width: `${progressPercent}%` }}
+              <motion.div
+                className="h-full w-full origin-left rounded-full bg-[#f4f1ea]/80"
+                style={{ scaleX: progressScale }}
               />
               {/* Метки-деления для каждой картины */}
               {artworks.map((_, i) => {

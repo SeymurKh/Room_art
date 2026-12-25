@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 
 type ParallaxWindowProps = {
   src: string;
@@ -37,6 +37,8 @@ export function ParallaxWindow({
     target: containerRef,
     offset: ["start end", "end start"],
   });
+  // Лёгкое сглаживание: шаги колеса больше не дёргают фон рывками.
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
   // Избыток над 100%, например 200% при imageHeight=300
   const excess = imageHeight - 100;
@@ -46,13 +48,13 @@ export function ParallaxWindow({
   const endTop = "0%";
 
   const top = useTransform(
-    scrollYProgress,
+    smoothProgress,
     [0, 1],
     [startTop, `${parseFloat(endTop) * parallaxStrength}%`]
   );
 
   // Zoom: от приближения к нормальному масштабу при скролле вниз
-  const scale = useTransform(scrollYProgress, [0, 1], [1.25, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [1.25, 1]);
 
   return (
     <section
@@ -62,7 +64,7 @@ export function ParallaxWindow({
       {/* Параллакс-изображение */}
       <motion.div
         className="absolute inset-0"
-        style={{ top, scale }}
+        style={{ top, scale, willChange: "transform" }}
       >
         <img
           src={src}
