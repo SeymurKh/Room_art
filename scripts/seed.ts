@@ -57,6 +57,7 @@ type JsonArtwork = {
   priceAzn?: number | null;
   displayed: boolean;
   tondo?: boolean;
+  addedAt?: string;
 };
 
 type JsonEvent = {
@@ -72,6 +73,7 @@ type JsonEvent = {
   description: Localizable;
   gallery?: string[];
   video?: string;
+  dateStart?: string;
 };
 
 type JsonSiteData = {
@@ -149,6 +151,7 @@ db.transaction((tx) => {
         priceAzn: artwork.priceAzn ?? null,
         displayed: artwork.displayed,
         tondo: artwork.tondo ?? false,
+        addedAt: artwork.addedAt ?? "",
       })
       .run();
   }
@@ -170,6 +173,7 @@ db.transaction((tx) => {
         featured: event.featured,
         description: loc(event.description),
         video,
+        dateStart: event.dateStart ?? "",
       })
       .returning({ id: schema.events.id })
       .get();

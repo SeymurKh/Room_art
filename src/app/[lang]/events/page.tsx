@@ -6,6 +6,7 @@ import { SiteNav } from "@/components/site-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { PositionedImage } from "@/components/positioned-image";
 import { getSiteData } from "@/lib/site-data";
+import { sortEvents } from "@/lib/event-order";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale,
   localeHref,
@@ -27,9 +28,10 @@ export default async function EventsPage({ params }: { params: Promise<{ lang: s
   const locale: Locale = lang;
   const t = getDictionary(locale);
   const data = await getSiteData();
-  const current = data.events.filter((item) => item.status === "Current");
-  const upcoming = data.events.filter((item) => item.status === "Upcoming");
-  const past = data.events.filter((item) => item.status === "Past");
+  const ordered = sortEvents(data.events);
+  const current = ordered.filter((item) => item.status === "Current");
+  const upcoming = ordered.filter((item) => item.status === "Upcoming");
+  const past = ordered.filter((item) => item.status === "Past");
 
   return (
     <main className="relative">

@@ -37,6 +37,9 @@ export const artworks = sqliteTable("artworks", {
   priceAzn: integer("price_azn"),
   displayed: integer("displayed", { mode: "boolean" }).notNull().default(false),
   tondo: integer("tondo", { mode: "boolean" }).notNull().default(false),
+  // Момент добавления работы (ISO). Стабильный порядок «свежие первыми»:
+  // id переписываются при каждом сохранении из админки, поэтому сортируем по нему.
+  addedAt: text("added_at").notNull().default(""),
 });
 
 export const events = sqliteTable("events", {
@@ -58,6 +61,8 @@ export const events = sqliteTable("events", {
   featured: integer("featured", { mode: "boolean" }).notNull().default(false),
   description: text("description").notNull().default(""),
   video: text("video").notNull().default(""),
+  // Машиночитаемая дата начала (YYYY-MM-DD) для сортировки событий по дате.
+  dateStart: text("date_start").notNull().default(""),
 });
 
 export const eventsMedia = sqliteTable("events_media", {

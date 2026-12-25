@@ -43,6 +43,7 @@ export default async function AdminArtworkPage({
     priceAzn: null,
     displayed: false,
     tondo: false,
+    addedAt: "",
   };
 
   const backHref = artwork?.artistSlug ? `/admin/artists/${artwork.artistSlug}` : "/admin/artists";

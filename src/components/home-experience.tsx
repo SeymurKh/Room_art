@@ -23,6 +23,7 @@ import {
   type Locale,
 } from "@/lib/i18n/config";
 import { useLang } from "@/lib/use-lang";
+import { sortEvents } from "@/lib/event-order";
 
 const reveal = {
   initial: { opacity: 0, y: 26 },
@@ -35,14 +36,14 @@ export function HomeExperience({ data }: { data: SiteData }) {
   const lang: Locale = useLang();
   const dict: Dictionary = getDictionary(lang);
   const { word, cursor } = useTypewriter(dict.home.typewriter);
-  const currentEvents = data.events.filter((item) => item.status === "Current");
+  // События в порядке статусов и дат: Current/Past — свежие первыми, Upcoming — ближайшие первыми.
+  const orderedEvents = useMemo(() => sortEvents(data.events), [data.events]);
+  const currentEvents = orderedEvents.filter((item) => item.status === "Current");
   const current = currentEvents.find((item) => item.featured) ?? currentEvents[0] ?? null;
-  const upcoming = data.events.find((item) => item.status === "Upcoming" && item.featured) ?? data.events.find((item) => item.status === "Upcoming") ?? null;
-  const pastFallback = current
-    ? null
-    : data.events
-        .filter((item) => item.status === "Past")
-        .sort((a, b) => Number(b.featured) - Number(a.featured) || data.events.indexOf(a) - data.events.indexOf(b))[0] ?? null;
+  const upcomingList = orderedEvents.filter((item) => item.status === "Upcoming");
+  const upcoming = upcomingList.find((item) => item.featured) ?? upcomingList[0] ?? null;
+  const pastList = orderedEvents.filter((item) => item.status === "Past");
+  const pastFallback = current ? null : pastList.find((item) => item.featured) ?? pastList[0] ?? null;
   const displayedArtworks = data.artworks.filter((a) => a.displayed);
   const [galleryScale, setGalleryScale] = useState(1);
 

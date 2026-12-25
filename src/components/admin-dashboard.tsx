@@ -66,7 +66,7 @@ export function AdminDashboard({
       date: { en: "", az: "" }, image: "",
       heroTransform: "translate(0px, 0px) scale(1)", thumbTransform: "translate(0px, 0px) scale(1)",
       detailTransform: "translate(0px, 0px) scale(1)", featured: false,
-      description: { en: "", az: "" }, gallery: [], video: "",
+      description: { en: "", az: "" }, gallery: [], video: "", dateStart: "",
     };
     updateData((prev) => ({ ...prev, events: [...prev.events, newEvent] }));
     setTab("events");

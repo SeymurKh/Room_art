@@ -54,7 +54,11 @@ export async function getSiteData(): Promise<VersionedSiteData> {
 
   const [settingsRow] = db.select().from(settingsTable).limit(1).all();
   const artistRows = db.select().from(artistsTable).all();
-  const artworkRows = db.select().from(artworksTable).orderBy(desc(artworksTable.id)).all();
+  const artworkRows = db
+    .select()
+    .from(artworksTable)
+    .orderBy(desc(artworksTable.addedAt), desc(artworksTable.id))
+    .all();
   const eventRows = db.select().from(eventsTable).all();
   const mediaRows = db
     .select()
@@ -99,6 +103,7 @@ export async function getSiteData(): Promise<VersionedSiteData> {
     priceAzn: row.priceAzn ?? null,
     displayed: row.displayed,
     tondo: row.tondo,
+    addedAt: row.addedAt,
   }));
 
   const events: Event[] = eventRows.map((row) => ({
@@ -114,6 +119,7 @@ export async function getSiteData(): Promise<VersionedSiteData> {
     description: readLocalized(row.description),
     gallery: galleryByEvent.get(row.id) ?? [],
     video: row.video || "",
+    dateStart: row.dateStart,
   }));
 
   return {
@@ -224,6 +230,7 @@ export async function saveSiteData(data: unknown) {
           priceAzn: artwork.priceAzn ?? null,
           displayed: artwork.displayed,
           tondo: artwork.tondo ?? false,
+          addedAt: artwork.addedAt ?? "",
         })
         .run();
     }
@@ -243,6 +250,7 @@ export async function saveSiteData(data: unknown) {
           featured: event.featured,
           description: writeLocalized(event.description),
           video: event.video ?? "",
+          dateStart: event.dateStart ?? "",
         })
         .returning({ id: eventsTable.id })
         .get();

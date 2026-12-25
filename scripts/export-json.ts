@@ -78,6 +78,7 @@ const siteData = {
     priceAzn: row.priceAzn ?? null,
     displayed: row.displayed,
     tondo: row.tondo,
+    addedAt: row.addedAt,
   })),
   events: eventRows.map((row) => ({
     slug: row.slug,
@@ -92,6 +93,7 @@ const siteData = {
     description: loc(row.description),
     gallery: galleryByEvent.get(row.id) ?? [],
     video: row.video || undefined,
+    dateStart: row.dateStart,
   })),
 };
 

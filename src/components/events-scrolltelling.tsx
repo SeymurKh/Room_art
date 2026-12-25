@@ -8,6 +8,7 @@ import type { Event } from "@/lib/types";
 import { getDictionary } from "@/lib/i18n";
 import { localeHref, pickLocalized } from "@/lib/i18n/config";
 import { useLang } from "@/lib/use-lang";
+import { sortEvents } from "@/lib/event-order";
 
 type EventsScrolltellingProps = { events: Event[] };
 
@@ -15,11 +16,6 @@ export const STRIPES: { key: "Upcoming" | "Past"; clipPath: string; align: "left
   { key: "Upcoming", clipPath: "polygon(0 0, 55% 0, 45% 100%, 0 100%)", align: "left" },
   { key: "Past", clipPath: "polygon(55% 0, 100% 0, 100% 100%, 45% 100%)", align: "right" },
 ];
-
-function findFeaturedEvent(events: Event[], status: Event["status"]) {
-  const matches = events.filter((e) => e.status === status);
-  return matches.find((e) => e.featured) ?? matches[0] ?? null;
-}
 
 export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
   const lang = useLang();
@@ -49,8 +45,16 @@ export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
   const hasUpcoming = events.some((e) => e.status === "Upcoming");
   const leftStatus: Event["status"] | null = hasCurrent ? "Current" : hasUpcoming ? "Upcoming" : null;
 
-  const pastEvents = events.filter((e) => e.status === "Past");
-  const featuredPast = findFeaturedEvent(events, "Past");
+  // Сортировка по датам: Past/Current — свежие первыми, Upcoming — ближайшие первыми.
+  const ordered = sortEvents(events);
+  const leftEvent = leftStatus
+    ? ordered.find((e) => e.status === leftStatus && e.featured) ??
+      ordered.find((e) => e.status === leftStatus) ??
+      null
+    : null;
+
+  const pastEvents = ordered.filter((e) => e.status === "Past");
+  const featuredPast = pastEvents.find((e) => e.featured) ?? pastEvents[0] ?? null;
   const featuredPastIndex = featuredPast
     ? pastEvents.findIndex((e) => e.slug === featuredPast.slug)
     : -1;
@@ -77,7 +81,7 @@ export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
   ];
 
   const scrolled: readonly [Event | null, Event | null] = leftStatus
-    ? [findFeaturedEvent(events, leftStatus), featuredPast]
+    ? [leftEvent, featuredPast]
     : [featuredPast, nextPast];
 
   return (

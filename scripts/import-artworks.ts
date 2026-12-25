@@ -182,6 +182,7 @@ function main() {
             priceAzn: item.priceAzn ?? null,
             displayed: item.displayed ?? false,
             tondo: item.tondo ?? false,
+            addedAt: new Date().toISOString(),
           })
           .run();
       }

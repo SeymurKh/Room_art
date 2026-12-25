@@ -71,6 +71,13 @@
       "when": 1794649932025,
       "tag": "0009_bored_firebird",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798205183116,
+      "tag": "0010_dusty_earthquake",
+      "breakpoints": true
     }
   ]
 }

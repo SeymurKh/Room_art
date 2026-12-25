@@ -9,17 +9,15 @@ import type { Event } from "@/lib/types";
 import { getDictionary } from "@/lib/i18n";
 import { localeHref, pickLocalized } from "@/lib/i18n/config";
 import { useLang } from "@/lib/use-lang";
+import { sortEvents } from "@/lib/event-order";
 
 const SWIPE_THRESHOLD = 50;
 
 export function MobileEventsCarousel({ events }: { events: Event[] }) {
   const lang = useLang();
   const t = getDictionary(lang);
-  // Order: current first, then upcoming, then past
-  const sorted = [...events].sort((a, b) => {
-    const order: Record<string, number> = { Current: 0, Upcoming: 1, Past: 2 };
-    return (order[a.status] ?? 3) - (order[b.status] ?? 3);
-  });
+  // Порядок: сначала текущие, затем ближайшие будущие, затем прошедшие (свежие первыми).
+  const sorted = sortEvents(events);
 
   const [index, setIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);

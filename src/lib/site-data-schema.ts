@@ -63,6 +63,7 @@ export const artworkSchema = z.object({
   priceAzn: z.number().int().nonnegative().nullable().default(null),
   displayed: z.boolean().default(false),
   tondo: z.boolean().default(false),
+  addedAt: z.string().default(""),
 });
 
 export const eventSchema = z.object({
@@ -78,6 +79,7 @@ export const eventSchema = z.object({
   description: localizedTextSchema,
   gallery: z.array(z.string()).default([]),
   video: z.string().default(""),
+  dateStart: z.string().default(""),
 });
 
 export const siteDataSchema = z.object({

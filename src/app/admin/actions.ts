@@ -304,6 +304,8 @@ export async function saveArtwork(formData: FormData) {
   }
   const index = data.artworks.findIndex((a) => a.slug === slug);
   if (index === -1) redirect("/admin/artworks?error=notfound");
+  // addedAt задаёт порядок «свежие первыми» — сохраняем, если форма его не прислала.
+  if (!artwork.addedAt) artwork.addedAt = data.artworks[index].addedAt;
   const previous = structuredClone(data);
   data.revision = expectedRevision;
   data.artworks[index] = artwork;
@@ -347,6 +349,7 @@ export async function createArtwork(formData: FormData) {
   }
   const previous = structuredClone(data);
   data.revision = expectedRevision;
+  if (!artwork.addedAt) artwork.addedAt = new Date().toISOString();
   data.artworks.unshift(artwork);
 
   try {
@@ -413,6 +416,8 @@ export async function saveSingleEvent(formData: FormData) {
   const previous = structuredClone(data);
   data.revision = expectedRevision;
   const index = data.events.findIndex((e) => e.slug === slug);
+
+  if (index !== -1 && !event.dateStart) event.dateStart = data.events[index].dateStart;
 
   if (index === -1) {
     // New event — add to the list
