@@ -176,7 +176,7 @@ export function HomeExperience({ data }: { data: SiteData }) {
       </section>
 
       <ParallaxWindow src="/assets/window-bg.jpg" alt={dict.home.roomInteriorAlt} className="hidden md:block">
-        <div className={`room-shell grid divide-y divide-white/10 md:divide-x md:divide-y-0 ${showcase.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
+        <div className={`room-shell grid divide-y divide-white/10 md:divide-x md:divide-y-0 ${showcase.length >= 3 ? "md:grid-cols-3" : showcase.length === 2 ? "md:grid-cols-2" : "md:grid-cols-1"}`}>
           {showcase.map(({ kicker, title, meta, href }) => (
             <Link href={localeHref(lang, href)} key={kicker} className="group block py-8 md:px-8">
               <p className="section-kicker text-white/85">{kicker}</p>

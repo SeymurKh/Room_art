@@ -43,25 +43,49 @@ export function EventsScrolltelling({ events }: EventsScrolltellingProps) {
 
   useMotionValueEvent(scrollYProgress, "change", (p) => target.set(p));
 
+  if (events.length === 0) return null;
+
   const hasCurrent = events.some((e) => e.status === "Current");
-  const leftStatus: Event["status"] = hasCurrent ? "Current" : "Upcoming";
-  const labels: [string, string] = [hasCurrent ? t.events.nowShowing : t.events.upcoming, t.events.past];
+  const hasUpcoming = events.some((e) => e.status === "Upcoming");
+  const leftStatus: Event["status"] | null = hasCurrent ? "Current" : hasUpcoming ? "Upcoming" : null;
+
+  const pastEvents = events.filter((e) => e.status === "Past");
+  const featuredPast = findFeaturedEvent(events, "Past");
+  const featuredPastIndex = featuredPast
+    ? pastEvents.findIndex((e) => e.slug === featuredPast.slug)
+    : -1;
+  // Следующее Past-событие — сосед featured по списку (после него, иначе перед ним).
+  const nextPast =
+    featuredPastIndex === -1
+      ? null
+      : pastEvents[featuredPastIndex + 1] ?? pastEvents[featuredPastIndex - 1] ?? null;
+
+  // Нет ни текущего, ни будущего события: левая полоса — featured Past, правая —
+  // следующий Past. Единственное Past-событие показываем одним кадром без разреза.
+  const singlePast = leftStatus === null && nextPast === null ? featuredPast : null;
+  const stripes: { key: string; clipPath: string | undefined; align: "left" | "right" }[] = singlePast
+    ? [{ key: "Past", clipPath: undefined, align: "left" }]
+    : STRIPES;
+
+  const labels: [string, string] = [
+    hasCurrent ? t.events.nowShowing : hasUpcoming ? t.events.upcoming : t.events.past,
+    t.events.past,
+  ];
   const noEventLabels: [string, string] = [
-    hasCurrent ? t.events.noCurrent : t.events.noUpcoming,
+    leftStatus === null ? t.events.noPast : hasCurrent ? t.events.noCurrent : t.events.noUpcoming,
     t.events.noPast,
   ];
 
-  const scrolled = [
-    findFeaturedEvent(events, leftStatus),
-    findFeaturedEvent(events, "Past"),
-  ] as const;
+  const scrolled: readonly [Event | null, Event | null] = leftStatus
+    ? [findFeaturedEvent(events, leftStatus), featuredPast]
+    : [featuredPast, nextPast];
 
   return (
     <div ref={containerRef} className="relative hidden md:block" style={{ height: "240vh" }}>
       <div className="pointer-events-none absolute top-0 left-0 right-0 z-30 h-32 bg-linear-to-b from-[#0c0c0b] to-transparent" />
 
       <section className="sticky top-0 h-screen overflow-hidden bg-[#11100e]">
-        {STRIPES.map((stripe, i) => {
+        {stripes.map((stripe, i) => {
           const event = scrolled[i];
           const opacity = opacities[i];
           return (

@@ -1,4 +1,4 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, desc, eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db/client";
 import {
@@ -54,7 +54,7 @@ export async function getSiteData(): Promise<VersionedSiteData> {
 
   const [settingsRow] = db.select().from(settingsTable).limit(1).all();
   const artistRows = db.select().from(artistsTable).all();
-  const artworkRows = db.select().from(artworksTable).all();
+  const artworkRows = db.select().from(artworksTable).orderBy(desc(artworksTable.id)).all();
   const eventRows = db.select().from(eventsTable).all();
   const mediaRows = db
     .select()
