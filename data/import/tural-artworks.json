@@ -1,0 +1,493 @@
+{
+  "artist": {
+    "slug": "artist-e68672d4-4ec5-4d9a-a841-dce2838045b9",
+    "name": "Tural Bayramov"
+  },
+  "batch": "tural",
+  "artworks": [
+    {
+      "sourceFile": "A Strong along the Baku Boulevard, oil on canvas, 25x50, 720 azn.jpeg",
+      "slug": "artwork-7c861d1b-f2e4-26aa-3600-18e4d2635774",
+      "title": "A Stroll along the Baku Boulevard",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "25 × 50 cm",
+      "widthCm": 25,
+      "heightCm": 50,
+      "image": "/uploads/artworks/7c861d1b-f2e4-26aa-3600-18e4d2635774.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 720,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "After the Last Pour, oil canvas, 70x100, 1800 azn.jpeg",
+      "slug": "artwork-5d5aebd7-3024-9fb0-c5f7-baa1e4edeee5",
+      "title": "After the Last Pour",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "70 × 100 cm",
+      "widthCm": 70,
+      "heightCm": 100,
+      "image": "/uploads/artworks/5d5aebd7-3024-9fb0-c5f7-baa1e4edeee5.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Baku Contemporain, oil on canvas, 80x150, 3600 azn.jpeg",
+      "slug": "artwork-886a524a-9040-5a7b-c46b-2603418605c9",
+      "title": "Baku Contemporain",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "80 × 150 cm",
+      "widthCm": 80,
+      "heightCm": 150,
+      "image": "/uploads/artworks/886a524a-9040-5a7b-c46b-2603418605c9.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 3600,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Baku Harbor, Oil canvas, 130x110, 3000 azn.jpeg",
+      "slug": "artwork-404eb4e2-6600-3391-bd5d-287ca921c3c9",
+      "title": "Baku Harbor",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "130 × 110 cm",
+      "widthCm": 130,
+      "heightCm": 110,
+      "image": "/uploads/artworks/404eb4e2-6600-3391-bd5d-287ca921c3c9.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 3000,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Evening at the Boulevard, acrylic on canvas, 23x52, 1200 azn.jpeg",
+      "slug": "artwork-f16aac76-d7b3-4b07-5f6d-547d00f1e001",
+      "title": "Evening at the Boulevard",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "23 × 52 cm",
+      "widthCm": 23,
+      "heightCm": 52,
+      "image": "/uploads/artworks/f16aac76-d7b3-4b07-5f6d-547d00f1e001.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1200,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "evening over the bosphorus, 80x100, oil on canvas. 2400 azn.jpeg",
+      "slug": "artwork-fbf217d3-6cbc-3838-8f9d-6c8968f71db0",
+      "title": "Evening over the Bosphorus",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "80 × 100 cm",
+      "widthCm": 80,
+      "heightCm": 100,
+      "image": "/uploads/artworks/fbf217d3-6cbc-3838-8f9d-6c8968f71db0.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Gulls Over the Caspian, oil on canvas, 70x150, 2400 azn.jpeg",
+      "slug": "artwork-48c39fb9-da90-5c02-7f90-ef0a2f1b3979",
+      "title": "Gulls Over the Caspian",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "70 × 150 cm",
+      "widthCm": 70,
+      "heightCm": 150,
+      "image": "/uploads/artworks/48c39fb9-da90-5c02-7f90-ef0a2f1b3979.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "La Ville Flamboyant, Acrylic on canvas, 23x37, 720 azn.jpeg",
+      "slug": "artwork-d3b54e5c-cce7-ae91-b756-1c31743112e2",
+      "title": "La Ville Flamboyant",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "23 × 37 cm",
+      "widthCm": 23,
+      "heightCm": 37,
+      "image": "/uploads/artworks/d3b54e5c-cce7-ae91-b756-1c31743112e2.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 720,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Lankaran Reverie. acrylic on canvas board. 20x29. 600 azn.jpeg",
+      "slug": "artwork-1f9aa209-6848-87a0-f0ac-2bab43ce9099",
+      "title": "Lankaran Reverie",
+      "medium": {
+        "en": "Acrylic on canvas board",
+        "az": "Kətan karton üzərində akril boya"
+      },
+      "dimensions": "20 × 29 cm",
+      "widthCm": 20,
+      "heightCm": 29,
+      "image": "/uploads/artworks/1f9aa209-6848-87a0-f0ac-2bab43ce9099.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 600,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Pastel Dawn Over Baku, 110x70, oil on canvas, 1800 azn.jpeg",
+      "slug": "artwork-0fb78e0a-82df-ce35-679f-16672fc3296c",
+      "title": "Pastel Dawn Over Baku",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "110 × 70 cm",
+      "widthCm": 110,
+      "heightCm": 70,
+      "image": "/uploads/artworks/0fb78e0a-82df-ce35-679f-16672fc3296c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Rose Nocturne, oil on canvas, 70x110, 2400 azn.jpeg",
+      "slug": "artwork-2bbf3887-60c7-8057-7ff6-cd3b73881551",
+      "title": "Rose Nocturne",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "70 × 110 cm",
+      "widthCm": 70,
+      "heightCm": 110,
+      "image": "/uploads/artworks/2bbf3887-60c7-8057-7ff6-cd3b73881551.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Roses in Pale Gold, oil on canvas, 80x120, 2400 azn.jpeg",
+      "slug": "artwork-1d4dc398-55dc-030e-b091-97b6e3ff1297",
+      "title": "Roses in Pale Gold",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "80 × 120 cm",
+      "widthCm": 80,
+      "heightCm": 120,
+      "image": "/uploads/artworks/1d4dc398-55dc-030e-b091-97b6e3ff1297.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Saturated Baku, acrylic on canvas, 25x30, 720 azn.jpeg",
+      "slug": "artwork-e2ebe7a9-43a3-f302-8e86-28dbfdfbbc63",
+      "title": "Saturated Baku",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "25 × 30 cm",
+      "widthCm": 25,
+      "heightCm": 30,
+      "image": "/uploads/artworks/e2ebe7a9-43a3-f302-8e86-28dbfdfbbc63.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 720,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Summer Afternoon at the Baku Cafe, oil on canvas, 70x110, 2400 azn.jpeg",
+      "slug": "artwork-0bdbc847-6a14-7284-f6cd-27ff7e549191",
+      "title": "Summer Afternoon at the Baku Cafe",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "70 × 110 cm",
+      "widthCm": 70,
+      "heightCm": 110,
+      "image": "/uploads/artworks/0bdbc847-6a14-7284-f6cd-27ff7e549191.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "The ballerinas, oil on canvas mounted on hardboard, 50x30, 840 azn.jpeg",
+      "slug": "artwork-73423539-4ec0-ce2d-6f93-00927c7dd262",
+      "title": "The ballerinas",
+      "medium": {
+        "en": "Oil on canvas mounted on hardboard",
+        "az": "Kətan karton üzərində yağlı boya"
+      },
+      "dimensions": "50 × 30 cm",
+      "widthCm": 50,
+      "heightCm": 30,
+      "image": "/uploads/artworks/73423539-4ec0-ce2d-6f93-00927c7dd262.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 840,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "The Harbor Boat, acrylic on canvas, 20x29, 600 azn.jpeg",
+      "slug": "artwork-b696345c-33e0-325e-1c4d-9c828ec62402",
+      "title": "The Harbor Boat",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "20 × 29 cm",
+      "widthCm": 20,
+      "heightCm": 29,
+      "image": "/uploads/artworks/b696345c-33e0-325e-1c4d-9c828ec62402.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 600,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "The Pearl of City Winds, oil on canvas, 100x100, 2400 azn.jpeg",
+      "slug": "artwork-4b2747aa-52f3-e4f4-40e7-37bf14d0ed09",
+      "title": "The Pearl of City Winds",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "100 × 100 cm",
+      "widthCm": 100,
+      "heightCm": 100,
+      "image": "/uploads/artworks/4b2747aa-52f3-e4f4-40e7-37bf14d0ed09.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "The Real Cafe, Oil on canvas mounted on hardboard, 29x90, 1200 AZN.jpeg",
+      "slug": "artwork-cfbd0ba2-bf69-6870-7bfc-e3f245a7dd9c",
+      "title": "The Real Cafe",
+      "medium": {
+        "en": "Oil on canvas mounted on hardboard",
+        "az": "Kətan karton üzərində yağlı boya"
+      },
+      "dimensions": "29 × 90 cm",
+      "widthCm": 29,
+      "heightCm": 90,
+      "image": "/uploads/artworks/cfbd0ba2-bf69-6870-7bfc-e3f245a7dd9c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1200,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "View from the Highland Park, acrylic on canvas, 20x85, 960 azn.jpeg",
+      "slug": "artwork-30a93ee1-6f34-c2ab-b5bd-de30681f2aaa",
+      "title": "View from the Highland Park",
+      "medium": {
+        "en": "Acrylic on canvas",
+        "az": "Kətan üzərində akril boya"
+      },
+      "dimensions": "20 × 85 cm",
+      "widthCm": 20,
+      "heightCm": 85,
+      "image": "/uploads/artworks/30a93ee1-6f34-c2ab-b5bd-de30681f2aaa.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 960,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Village de France. acrylic on canvas board. 29x20. 720 azn.jpeg",
+      "slug": "artwork-9d51f9e6-3151-5641-8aa7-c1708c703b5c",
+      "title": "Village de France",
+      "medium": {
+        "en": "Acrylic on canvas board",
+        "az": "Kətan karton üzərində akril boya"
+      },
+      "dimensions": "29 × 20 cm",
+      "widthCm": 29,
+      "heightCm": 20,
+      "image": "/uploads/artworks/9d51f9e6-3151-5641-8aa7-c1708c703b5c.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 720,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Waterside Panoramam, oil on canvas, 35x106, 1800 azn.jpeg",
+      "slug": "artwork-e23b4ba6-6491-b124-f71e-84654d769096",
+      "title": "Waterside Panorama",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "35 × 106 cm",
+      "widthCm": 35,
+      "heightCm": 106,
+      "image": "/uploads/artworks/e23b4ba6-6491-b124-f71e-84654d769096.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 1800,
+      "displayed": false,
+      "tondo": false
+    },
+    {
+      "sourceFile": "Where the sky meets the Water, oil on canvas, 80x150, 2400azn.jpeg",
+      "slug": "artwork-4eb04cd5-3c2f-943d-8e74-518db2c1979a",
+      "title": "Where the sky meets the Water",
+      "medium": {
+        "en": "Oil on canvas",
+        "az": "Kətan üzərində yağlı boya"
+      },
+      "dimensions": "80 × 150 cm",
+      "widthCm": 80,
+      "heightCm": 150,
+      "image": "/uploads/artworks/4eb04cd5-3c2f-943d-8e74-518db2c1979a.webp",
+      "availability": "Available",
+      "description": {
+        "en": "",
+        "az": ""
+      },
+      "year": "",
+      "priceAzn": 2400,
+      "displayed": false,
+      "tondo": false
+    }
+  ]
+}

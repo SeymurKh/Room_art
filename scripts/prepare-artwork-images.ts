@@ -9,9 +9,12 @@ import sharp from "sharp";
  * конвертирует картинки по тем же правилам, что и /api/upload (webp,
  * ≤2400px, ≤2MB), и пишет манифест для scripts/import-artworks.ts.
  *
- * Имя файла: "<Название> <техника>, <WxH>sm, qiyməti <цена> manat.jpg"
+ * Форматы имени файла:
+ *   AZ: "<Название> <техника>, <WxH>sm, qiyməti <цена> manat.jpg"
+ *   EN: "<Title>, <technique>, <WxH>, <price> azn.jpg"
  *
  * Запуск: npm run media:prepare -- --batch qalib [--force]
+ *         npm run media:prepare -- --batch tural --artist-slug <slug> --artist-name "<name>"
  */
 
 const TAKE_DIR = path.resolve(process.cwd(), "take");
@@ -48,6 +51,34 @@ const TECHNIQUES: { pattern: RegExp; medium: Localized }[] = [
 const FILE_RE =
   /^(.*?)\s*(kətan\s*,\s*akril|karton\s*,\s*qarışıq texnika|kağız\s*,\s*akvarel)\s*,?\s*(\d+)\s*[x×]\s*(\d+)\s*sm\s*,\s*qiyməti\s*(\d+)\s*manat/i;
 
+/** EN-техника из имени файла → пара EN/AZ для колонки medium. */
+const ENGLISH_TECHNIQUES: { pattern: RegExp; medium: Localized }[] = [
+  {
+    pattern: /^oil on canvas mounted on hardboard$/i,
+    medium: { en: "Oil on canvas mounted on hardboard", az: "Kətan karton üzərində yağlı boya" },
+  },
+  {
+    pattern: /^acrylic on canvas board$/i,
+    medium: { en: "Acrylic on canvas board", az: "Kətan karton üzərində akril boya" },
+  },
+  {
+    // "Oil canvas" — опечатка, встречается в исходных именах файлов.
+    pattern: /^(?:oil on canvas|oil canvas)$/i,
+    medium: { en: "Oil on canvas", az: "Kətan üzərində yağlı boya" },
+  },
+  {
+    pattern: /^acrylic on canvas$/i,
+    medium: { en: "Acrylic on canvas", az: "Kətan üzərində akril boya" },
+  },
+];
+
+/** Опечатки/регистр в названиях из исходных имён файлов (ключ — в нижнем регистре). */
+const TITLE_CORRECTIONS: Record<string, string> = {
+  "waterside panoramam": "Waterside Panorama",
+  "a strong along the baku boulevard": "A Stroll along the Baku Boulevard",
+  "evening over the bosphorus": "Evening over the Bosphorus",
+};
+
 interface ParsedArtwork {
   sourceFile: string;
   slug: string;
@@ -76,7 +107,7 @@ function slugFromName(sourceFile: string): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
 }
 
-function parseFileName(fileName: string) {
+function parseAzerbaijaniFileName(fileName: string) {
   const sourceFile = fileName.normalize("NFC");
   const withoutExt = sourceFile.replace(/\.[^.]+$/, "").replace(/[\s.]+$/, "");
   const match = withoutExt.match(FILE_RE);
@@ -114,6 +145,69 @@ function parseFileName(fileName: string) {
     displayed: false,
     tondo: false,
   } satisfies ParsedArtwork;
+}
+
+/**
+ * Английский формат: "<Title>, <technique>, <WxH>, <price> azn" — порядок полей и
+ * разделители ("," или ".") могут плавать, поэтому размер и цена вырезаются по
+ * шаблону, а техника ищется среди оставшихся сегментов.
+ */
+function parseEnglishFileName(fileName: string): ParsedArtwork | null {
+  const sourceFile = fileName.normalize("NFC");
+  const withoutExt = sourceFile.replace(/\.[^.]+$/, "").replace(/[\s.]+$/, "");
+
+  const sizeMatch = withoutExt.match(/(\d+)\s*[x×]\s*(\d+)/i);
+  if (!sizeMatch) return null;
+  const withoutSize = withoutExt.replace(sizeMatch[0], " ");
+
+  const priceMatch = withoutSize.match(/(\d+)\s*(?:azn|manat)\b/i);
+  if (!priceMatch) return null;
+  const withoutPrice = withoutSize.replace(priceMatch[0], " ");
+
+  const segments = withoutPrice
+    .split(/[,.]/)
+    .map((part) => part.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
+  if (segments.length < 2) return null;
+
+  const techniqueIndex = segments.findIndex((part) =>
+    ENGLISH_TECHNIQUES.some((item) => item.pattern.test(part))
+  );
+  if (techniqueIndex === -1) return null;
+  const technique = ENGLISH_TECHNIQUES.find((item) => item.pattern.test(segments[techniqueIndex]));
+  if (!technique) return null;
+
+  const rawTitle = segments.filter((_, index) => index !== techniqueIndex).join(", ");
+  if (!rawTitle) return null;
+  const title = TITLE_CORRECTIONS[rawTitle.toLowerCase()] ?? rawTitle;
+
+  const widthCm = Number(sizeMatch[1]);
+  const heightCm = Number(sizeMatch[2]);
+  const priceAzn = Number(priceMatch[1]);
+  if (!widthCm || !heightCm || !Number.isFinite(priceAzn)) return null;
+
+  const uuid = slugFromName(sourceFile);
+
+  return {
+    sourceFile,
+    slug: `artwork-${uuid}`,
+    title,
+    medium: technique.medium,
+    dimensions: `${widthCm} × ${heightCm} cm`,
+    widthCm,
+    heightCm,
+    image: `/uploads/artworks/${uuid}.webp`,
+    availability: "Available" as const,
+    description: { en: "", az: "" },
+    year: "",
+    priceAzn,
+    displayed: false,
+    tondo: false,
+  } satisfies ParsedArtwork;
+}
+
+function parseFileName(fileName: string): ParsedArtwork | null {
+  return parseAzerbaijaniFileName(fileName) ?? parseEnglishFileName(fileName);
 }
 
 /** Та же лестница сжатия, что в src/app/api/upload/route.ts. */
@@ -162,7 +256,8 @@ async function main() {
   if (failed.length > 0) {
     console.warn("Skipped files without recognisable metadata in the name:");
     for (const file of failed) console.warn(`  - ${file}`);
-    console.warn('Expected: "<Title> <technique>, <WxH>sm, qiyməti <price> manat.jpg"\n');
+    console.warn('Expected: "<Title> <technique>, <WxH>sm, qiyməti <price> manat.jpg"');
+    console.warn('      or: "<Title>, <technique>, <WxH>, <price> azn.jpg"\n');
   }
 
   if (artworks.length === 0) {
